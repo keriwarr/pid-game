@@ -37,6 +37,10 @@ function handleGlobalKeyDown(event) {
             break;
         case 'r':
         case 'R':
+            // Don't interfere with Cmd+R (browser refresh)
+            if (event.metaKey || event.ctrlKey) {
+                return; // Let browser handle it
+            }
             if (window.game && window.game.state === 'playing') {
                 window.game.restartLevel();
             }

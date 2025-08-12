@@ -97,6 +97,69 @@
         .hidden {
             display: none;
         }
+        
+        #pid-controls {
+            margin: 10px 0;
+            padding: 15px;
+            background-color: #2a2a2a;
+            border-radius: 5px;
+            border: 1px solid #444;
+        }
+        
+        .pid-slider {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .pid-slider label {
+            font-size: 14px;
+            color: #fff;
+            min-width: 100px;
+        }
+        
+        .pid-slider input[type="range"] {
+            flex-grow: 1;
+            margin: 0 10px;
+            height: 6px;
+            background: #444;
+            outline: none;
+            border-radius: 3px;
+        }
+        
+        .pid-slider input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            background: #0084ff;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        
+        .pid-slider input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            background: #0084ff;
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+        }
+        
+        .pid-slider input[type="range"]:disabled {
+            background: #222;
+            cursor: not-allowed;
+        }
+        
+        .pid-slider input[type="range"]:disabled::-webkit-slider-thumb {
+            background: #666;
+            cursor: not-allowed;
+        }
+        
+        .pid-slider input[type="range"]:disabled::-moz-range-thumb {
+            background: #666;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
@@ -117,6 +180,20 @@
         <div id="ui-container">
             <p id="instructions">Use UP/DOWN arrow keys to control thrust</p>
             <div id="timer" class="hidden">Time in zone: 0.0s</div>
+            <div id="pid-controls" class="hidden">
+                <div class="pid-slider">
+                    <label for="p-gain">P Gain: <span id="p-value">1.00</span></label>
+                    <input type="range" id="p-gain" min="-100" max="100" step="1" value="50">
+                </div>
+                <div class="pid-slider">
+                    <label for="i-gain">I Gain: <span id="i-value">0.00</span></label>
+                    <input type="range" id="i-gain" min="-100" max="100" step="1" value="0">
+                </div>
+                <div class="pid-slider">
+                    <label for="d-gain">D Gain: <span id="d-value">0.00</span></label>
+                    <input type="range" id="d-gain" min="-100" max="100" step="1" value="0">
+                </div>
+            </div>
             <div id="message"></div>
         </div>
     </div>
